@@ -79,6 +79,14 @@ main.content{flex:1;min-width:0;display:flex;flex-direction:column}
 .noteBox{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.55;word-break:break-word;margin:4px 0 10px}
 .noteBox a{color:var(--accent2);word-break:break-all}
 .detail textarea{margin-top:4px;resize:vertical}
+.accountBtn{display:flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 12px 4px 4px;font-size:13.5px;max-width:180px}
+.acctAvatar{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
+.acctInitial{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px}
+.acctName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acctRow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--border)}
+.acctRow .acctAvatar{width:36px;height:36px}
+.acctInfo{flex:1;display:flex;flex-direction:column;min-width:0}
+@media (max-width:720px){.acctName{display:none}.accountBtn{padding:4px}}
 table.list{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
 table.list th,table.list td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:14px}
 table.list th{color:var(--muted);font-size:12.5px;font-weight:600}
@@ -185,6 +193,7 @@ nav.bottomNav{display:none}
       <input id="searchInput" type="search" placeholder="搜尋檔案（支援繁簡、粵拼、拼音、日韓文）" autocomplete="off">
     </div>
     <div class="topActions">
+      <button class="accountBtn" id="accountBtn" title="帳號" aria-label="帳號"></button>
       <button class="iconBtn" id="themeBtn" title="深色／淺色模式" aria-label="深色／淺色模式"></button>
       <button class="iconBtn" id="lockBtn" title="鎖定" aria-label="鎖定"></button>
       <button class="iconBtn" id="settingsBtn" title="設定" aria-label="設定"></button>
@@ -206,6 +215,6 @@ nav.bottomNav{display:none}
 <div id="bulkBar" class="hidden"></div>
 <div id="dropOverlay" class="hidden">放開以上載檔案</div>
 <input type="file" id="filePicker" multiple class="hidden">
-<script src="app.js?v=1.3.0"></script>
+<script src="app.js?v=1.4.0"></script>
 </body>
 </html>
