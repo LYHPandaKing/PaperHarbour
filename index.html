@@ -122,6 +122,15 @@ nav.bottomNav{display:none}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:200;background:#0b2c3c;color:#eaf5fa;padding:11px 20px;border-radius:999px;box-shadow:var(--shadow);max-width:92vw;text-align:center;font-size:14px}
 #queuePanel{position:fixed;right:16px;bottom:16px;z-index:70;width:330px;max-width:92vw;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px}
 #queuePanel h4{margin:0 0 8px;font-size:14px}
+#noticeBar{flex:none;background:#fdf0ef;border-bottom:1px solid var(--border);padding:8px 16px;max-height:32dvh;overflow-y:auto}
+html[data-theme="dark"] #noticeBar{background:#2a1715}
+#noticeBar .noticeHead{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px}
+#noticeBar .noticeHead .spacer{flex:1}
+#noticeBar .noticeHead button{padding:3px 10px;font-size:12.5px}
+.noticeRow{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid var(--border);font-size:13.5px}
+.noticeRow .noticeText{flex:1;word-break:break-all}
+.noticeRow button{padding:3px 10px;font-size:12.5px;flex:none}
+.noticeBadge{background:var(--danger);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:0 6px;margin-left:4px;vertical-align:2px}
 .qItem{font-size:13px;margin:8px 0}
 .qItem .qName{display:flex;justify-content:space-between;gap:10px}
 .qItem .qName span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -196,12 +205,14 @@ nav.bottomNav{display:none}
       <input id="searchInput" type="search" placeholder="搜尋檔案（支援繁簡、粵拼、拼音、日韓文）" autocomplete="off">
     </div>
     <div class="topActions">
+      <button class="iconBtn" id="noticeBtn" title="通知" aria-label="通知"></button>
       <button class="accountBtn" id="accountBtn" title="帳號" aria-label="帳號"></button>
       <button class="iconBtn" id="themeBtn" title="深色／淺色模式" aria-label="深色／淺色模式"></button>
       <button class="iconBtn" id="lockBtn" title="鎖定" aria-label="鎖定"></button>
       <button class="iconBtn" id="settingsBtn" title="設定" aria-label="設定"></button>
     </div>
   </header>
+  <div id="noticeBar" class="hidden"></div>
   <div class="layout">
     <aside class="sidebar" id="sidebar"></aside>
     <main class="content">
@@ -218,6 +229,6 @@ nav.bottomNav{display:none}
 <div id="bulkBar" class="hidden"></div>
 <div id="dropOverlay" class="hidden">放開以上載檔案</div>
 <input type="file" id="filePicker" multiple class="hidden">
-<script src="app.js?v=1.5.3"></script>
+<script src="app.js?v=1.6.0"></script>
 </body>
 </html>
