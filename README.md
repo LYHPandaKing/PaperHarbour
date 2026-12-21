@@ -43,7 +43,8 @@ PaperHarbour 是一個免費、純瀏覽器運作的 Telegram 檔案管理網站
 3. 輸入 Telegram 傳送的驗證碼（如已啟用兩步驗證，再輸入兩步驗證密碼）。
 4. 首次使用會提示建立索引：掃描「已儲存訊息」的檔案。之後每次開啟會自動增量更新，頁面開啟期間亦會按設定間隔（預設每 30 分鐘）定時增量更新；如需立即更新，可按工具列「立即更新」。
 5. 如需管理頻道／群組／私人對話的檔案，請於左側「分類（Telegram）」展開「未啟用分類」，開啟該對話旁的開關即可建立索引；話題群組可展開話題作為子分類。手機版請按底部「分類」。
-6. 安裝至主畫面（可選）：Android／桌面 Chrome 按「安裝 PaperHarbour」（登入畫面或設定內）；iPhone／iPad 以 Safari 開啟後按「分享 → 加入主畫面」。
+6. 臨時在其他電腦使用：在已登入裝置的「設定」或「帳戶」按「登入轉移」，設定轉移密碼後產生 QR 與轉移碼（10 分鐘內有效）；在臨時電腦開啟 PaperHarbour，按「臨時登入」掃描 QR（裝置支援相機掃描時）或貼上轉移碼，再輸入轉移密碼即可登入，無須輸入 api_hash 與驗證碼。臨時模式下登入資料與索引只留記憶體，不會儲存於該電腦，暫存區停用；用完按頂欄「結束」或直接關閉頁面即清除。結束時可選擇撤銷 session，但原裝置亦會因此登出。
+7. 安裝至主畫面（可選）：Android／桌面 Chrome 按「安裝 PaperHarbour」（登入畫面或設定內）；iPhone／iPad 以 Safari 開啟後按「分享 → 加入主畫面」。
 
 ## 資料存放位置
 
@@ -53,6 +54,7 @@ PaperHarbour 是一個免費、純瀏覽器運作的 Telegram 檔案管理網站
 | api_id、api_hash、session | 此裝置瀏覽器 localStorage，經你設定的密碼加密 |
 | 資料夾、標籤、星標、別名、索引 | 此裝置瀏覽器 IndexedDB |
 | 暫存區檔案 | 此裝置瀏覽器 IndexedDB（與索引分開，不自動刪除，手動清除） |
+| 臨時模式的登入資料與索引 | 只留記憶體，不寫入 localStorage／IndexedDB，關閉頁面即清除 |
 | 伺服器 | 無伺服器。GitHub Pages 只提供靜態網頁檔案 |
 
 ## 安全提示
@@ -61,6 +63,7 @@ PaperHarbour 是一個免費、純瀏覽器運作的 Telegram 檔案管理網站
 - 解鎖密碼如忘記，將無法找回，只能清除本機儲存後以驗證碼重新登入（Telegram 檔案不受影響）。
 - 整理資料（資料夾／標籤等）只儲存於此裝置；更換裝置前請於「設定」匯出索引 JSON 以作備份。
 - 建議為檔案管理使用專用 Telegram 帳戶，或至少開啟兩步驗證。
+- 登入轉移碼連同轉移密碼等同登入憑證，請勿傳送給其他人，用完即棄；轉移碼 10 分鐘後自動失效。
 - 改名只變更本網站顯示名稱；Telegram 內的原檔名不會改變。移動至資料夾只變更本機索引；「真實移動」則會重新上載並永久刪除原訊息。
 
 ## 已知限制
@@ -76,6 +79,7 @@ PaperHarbour 是一個免費、純瀏覽器運作的 Telegram 檔案管理網站
 - [teleproto](https://www.npmjs.com/package/teleproto)（GramJS 分支）— 瀏覽器 MTProto 用戶端
 - pinyin-pro、to-jyutping、wanakana、chinese-conv — 多語言搜尋
 - fflate — 批次下載 zip 壓縮
+- [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)（MIT）— 本機產生登入轉移 QR，不經第三方服務
 - esbuild 合併為單一 `app.js`；`index.html` 為介面骨架與樣式
 
 ## 第三方元件

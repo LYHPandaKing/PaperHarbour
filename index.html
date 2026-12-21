@@ -297,6 +297,12 @@ button svg{vertical-align:-3px}
 .stagingRow input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none}
 .stagingRow button{flex:none;padding:6px 12px;font-size:13px}
 @media (max-width:720px){.stagingRow{flex-wrap:wrap}.stagingRow .sinfo{flex-basis:calc(100% - 40px)}}
+.tempBadge{display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+#tempEndBtn{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--danger)}
+.authDivider{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:var(--muted);font-size:12.5px}
+.authDivider::before,.authDivider::after{content:"";flex:1;border-top:1px solid var(--border)}
+.transferQr{max-width:320px;margin:14px auto 4px;background:#fff;padding:8px;border-radius:12px}
+.transferQr svg{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -326,6 +332,8 @@ button svg{vertical-align:-3px}
     </div>
     <div class="topActions">
       <button class="iconBtn" id="noticeBtn" title="通知" aria-label="通知"></button>
+      <span id="tempBadge" class="tempBadge hidden">臨時模式</span>
+      <button id="tempEndBtn" class="hidden" title="結束臨時登入">結束</button>
       <button class="accountBtn" id="accountBtn" title="帳戶" aria-label="帳戶"></button>
       <button class="iconBtn" id="themeBtn" title="深色／淺色模式" aria-label="深色／淺色模式"></button>
       <button class="iconBtn" id="lockBtn" title="鎖定" aria-label="鎖定"></button>
@@ -353,6 +361,6 @@ button svg{vertical-align:-3px}
 <div id="dropOverlay" class="hidden">放開以上載檔案</div>
 <input type="file" id="filePicker" multiple class="hidden">
 <input type="file" id="stagingPicker" multiple class="hidden">
-<script src="app.js?v=1.24.0"></script>
+<script src="app.js?v=1.25.0"></script>
 </body>
 </html>
