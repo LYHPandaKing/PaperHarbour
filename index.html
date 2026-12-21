@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PaperHarbour — Telegram 檔案管理</title>
 <meta name="description" content="A quiet harbour for your Telegram files — organise, search and share them from the browser.">
+<meta name="theme-color" content="#062a3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PaperHarbour">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#f4f7fa;--surface:#fff;--surface2:#eaf0f6;--text:#12242f;--muted:#5d7280;--border:#d8e2ea;--accent:#0b5e7a;--accent2:#0e7ea6;--on-accent:#fff;--danger:#b3261e;--shadow:0 8px 28px rgba(6,42,58,.16);--radius:14px}
 html[data-theme="dark"]{--bg:#0a1620;--surface:#11222f;--surface2:#18303f;--text:#e8f1f6;--muted:#93a9b6;--border:#24404f;--accent:#2ea3c7;--accent2:#45b8d9;--on-accent:#04222e;--danger:#f0807a;--shadow:0 8px 28px rgba(0,0,0,.5)}
@@ -21,6 +32,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-c
 label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
 a{color:var(--accent)}
 .hidden{display:none!important}
+body.locked #appScreen,body.locked #modalRoot,body.locked #toast,body.locked #queuePanel,body.locked #bulkBar,body.locked #packPanel,body.locked #indexBar,body.locked #dropOverlay{display:none!important}
+#lockTaskStatus{text-align:center;margin:10px 0 0}
+#installHint{text-align:center;margin-top:14px}
+#installHint button{width:100%}
+#updateBanner{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:300;background:#0b2c3c;color:#eaf5fa;border-radius:999px;box-shadow:var(--shadow);padding:9px 10px 9px 18px;display:flex;align-items:center;gap:12px;max-width:94vw;font-size:14px}
+#updateBanner button{border-radius:999px;padding:5px 13px}
 .muted{color:var(--muted);font-size:13px}
 .err{color:var(--danger)}
 #authScreen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#062a3a 0%,#0b5e7a 55%,#0e7ea6 100%)}
@@ -194,6 +211,8 @@ html[data-theme="dark"] #noticeBar{background:#2a1715}
     <p class="tagline">檔案入港停泊，整理、搜尋、隨時取用。</p>
     <div id="authBody"></div>
     <div id="authMsg"></div>
+    <p id="lockTaskStatus" class="muted hidden">任務進行中</p>
+    <div id="installHint" class="hidden"></div>
     <p class="authNote">本網站直接由你的瀏覽器連接 Telegram，沒有伺服器。api_id、api_hash 與登入 session 只會經你設定的密碼加密後保存在此裝置，絕不上傳到任何地方。首次使用請先到 <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a> 的 API development tools 申請 api_id 與 api_hash。</p>
   </div>
 </div>
@@ -226,12 +245,13 @@ html[data-theme="dark"] #noticeBar{background:#2a1715}
   </div>
   <nav class="bottomNav" id="bottomNav"></nav>
 </div>
+<div id="updateBanner" class="hidden"><span>有新版本。</span><button id="updateReloadBtn">重新整理</button></div>
 <div id="modalRoot"></div>
 <div id="toast" class="hidden"></div>
 <div id="queuePanel" class="hidden"></div>
 <div id="bulkBar" class="hidden"></div>
 <div id="dropOverlay" class="hidden">放開以上載檔案</div>
 <input type="file" id="filePicker" multiple class="hidden">
-<script src="app.js?v=1.9.0"></script>
+<script src="app.js?v=1.10.0"></script>
 </body>
 </html>
