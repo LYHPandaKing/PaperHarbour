@@ -116,7 +116,7 @@ kbd{font-family:inherit;font-size:12.5px;background:var(--surface2);border:1px s
 .noteSpoiler{background:var(--muted);color:transparent;border-radius:4px;padding:0 2px}
 .noteSpoiler:hover{color:inherit;background:transparent}
 .noteQuote{border-left:3px solid var(--border);padding-left:8px;display:inline-block}
-.detail textarea{margin-top:4px;resize:vertical}
+.detail textarea{margin-top:4px;resize:vertical;min-height:76px}
 .accountBtn{display:flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 12px 4px 4px;font-size:13.5px;max-width:180px}
 .acctAvatar{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
 .acctInitial{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px}
@@ -227,6 +227,61 @@ button svg{vertical-align:-3px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
   #fileArea{padding-bottom:150px}
 }
+
+
+.detail{overflow-wrap:anywhere}
+.detailHero{margin-bottom:14px}
+.detail .dthumb{height:190px}
+.detailTitle h3{font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.detailTitle p{margin:3px 0 0}
+.detailMeta{color:var(--muted);font-size:13px}
+.detailAlert{color:var(--danger);background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.detailActions{margin-top:10px}
+.detailPrimary button{min-height:44px;font-size:15px}
+.detailLinkRow{margin-top:8px}
+.detailLinkText{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:6px 2px 0}
+.detailSection{border-top:1px solid var(--border);margin-top:18px;padding-top:14px}
+.detailSection h4{margin:0 0 10px;font-size:14px}
+.detailSection label{display:flex;align-items:baseline;gap:8px;margin-top:14px}
+.detailSection label:first-of-type{margin-top:0}
+.detailHint{font-size:12px;color:var(--muted);font-weight:400}
+.detailNoNote{margin:0}
+.detail .kv{margin-top:0}
+.detail .kv div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.detail .kv span:last-child{text-align:left;overflow-wrap:anywhere}
+.detailSaveBar{position:sticky;bottom:-1px;display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 0 2px;background:var(--surface)}
+.detailSaveBar span{flex:1;color:var(--muted);font-size:13px}
+.detailSaveBar button{min-width:104px;min-height:42px}
+@media (max-width:720px){.detail .dthumb{height:150px}.detailTitle h3{font-size:16px}.detail .row{gap:6px}.detail .row button{padding:7px 5px;font-size:13.5px}.detail .row button.iconOnly{flex-basis:40px}.detailSection{margin-top:16px}}
+.uploadTargetBtn{display:inline-flex;align-items:center;gap:6px;max-width:min(360px,92vw);padding:6px 10px;font-size:13.5px}
+.uploadTargetBtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.locPicker{border:1px solid var(--border);border-radius:14px;background:var(--surface2);padding:10px;margin-top:4px}
+.locSearch{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0 10px;color:var(--muted)}
+.locSearch input{border:none;background:none;padding:9px 0;outline:none}
+.locSearch input:focus{outline:none}
+.locNav{display:flex;align-items:center;gap:8px;margin:10px 0 6px;min-width:0}
+.locBack{display:inline-flex;align-items:center;gap:2px;padding:5px 9px;font-size:13px;flex:none}
+.locCrumbs{display:flex;align-items:center;gap:3px;min-width:0;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+.locCrumbs button{border:none;background:none;padding:4px 5px;color:var(--muted);font-size:13px}
+.locCrumbs button.current{color:var(--text);font-weight:700}
+.locCrumbSep{color:var(--muted)}
+.locSection{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:12px 4px 5px}
+.locRow{display:flex;align-items:stretch;gap:4px;margin:2px 0}
+.locMain{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;border:none;background:none;padding:10px;border-radius:10px}
+.locMain:hover{background:var(--surface)}
+.locRow.selected .locMain{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.locIcon{display:inline-flex;color:var(--accent);flex:none}
+.locText{flex:1;min-width:0;display:flex;flex-direction:column}
+.locName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.locSub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
+.locCheck{display:inline-flex;color:var(--accent);flex:none}
+.locEnter{flex:none;border:none;background:none;color:var(--muted);padding:0 9px;border-radius:10px;display:inline-flex;align-items:center}
+.locEnter:hover{background:var(--surface);color:var(--text)}
+.locEmpty{color:var(--muted);text-align:center;padding:18px 8px;margin:0}
+.locChosen{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13.5px;min-width:0}
+.locChosen span{color:var(--muted);flex:none}
+.locChosen b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:720px){.locMain{padding:12px 10px}.locEnter{padding:0 12px}.modal{padding:20px 16px}}
 .stagingHead{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin:6px 0 14px}
 .stagingHead .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .stagingRow{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px}
@@ -293,6 +348,6 @@ button svg{vertical-align:-3px}
 <div id="dropOverlay" class="hidden">放開以上載檔案</div>
 <input type="file" id="filePicker" multiple class="hidden">
 <input type="file" id="stagingPicker" multiple class="hidden">
-<script src="app.js?v=1.18.0"></script>
+<script src="app.js?v=1.19.0"></script>
 </body>
 </html>
