@@ -92,6 +92,11 @@ main.content{flex:1;min-width:0;display:flex;flex-direction:column}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;cursor:pointer;position:relative}
 .card:hover{border-color:var(--accent)}
 .card.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.cutMark{opacity:.5}
+.shortcutRow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.shortcutRow .slabel{flex:1}
+.shortcutRow button{padding:4px 12px;font-size:13px}
+kbd{font-family:inherit;font-size:12.5px;background:var(--surface2);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:2px 8px;min-width:64px;text-align:center}
 .card .thumb{height:96px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;color:var(--muted)}
 .card .thumb img{width:100%;height:100%;object-fit:cover}
 .card .fname{font-weight:600;font-size:13.5px;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
@@ -260,6 +265,6 @@ html[data-theme="dark"] #noticeBar{background:#2a1715}
 <div id="bulkBar" class="hidden"></div>
 <div id="dropOverlay" class="hidden">放開以上載檔案</div>
 <input type="file" id="filePicker" multiple class="hidden">
-<script src="app.js?v=1.12.0"></script>
+<script src="app.js?v=1.13.0"></script>
 </body>
 </html>
