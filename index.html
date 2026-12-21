@@ -173,10 +173,17 @@ html[data-theme="dark"] #noticeBar{background:#2a1715}
 .previewBody img,.previewBody video{max-width:100%;max-height:70dvh;border-radius:10px}
 .previewBody iframe{width:100%;height:70dvh;border:none;border-radius:10px;background:#fff}
 .previewBody pre{text-align:left;white-space:pre-wrap;word-break:break-all;background:var(--surface2);padding:14px;border-radius:10px;max-height:65dvh;overflow:auto;font-size:13px}
-.menuPop{position:fixed;z-index:120;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:190px}
-.menuPop button{display:block;width:100%;text-align:left;border:none;background:none;padding:9px 12px;border-radius:8px}
+.menuPop{position:fixed;z-index:120;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:190px;max-height:calc(100dvh - 16px);overflow-y:auto}
+.menuPop button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:none;padding:9px 12px;border-radius:8px}
+.menuPop button svg{flex:none}
 .menuPop button:hover{background:var(--surface2)}
 .menuPop button:disabled{opacity:.45;cursor:default}
+.menuTitle{padding:8px 12px 6px;font-size:13px;font-weight:600;color:var(--muted);max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-bottom:1px solid var(--border);margin-bottom:4px}
+.menuIconSpacer{width:18px;flex:none}
+.menuPop.sheet{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto;min-width:0;border-radius:16px;padding:8px}
+.menuPop.sheet .menuTitle{max-width:none}
+.menuPop.sheet button{padding:13px 14px;font-size:16px}
+button svg{vertical-align:-3px}
 
 .catTree{display:flex;flex-direction:column;gap:1px}
 .catRow{display:flex;align-items:center;gap:2px;border-radius:10px;padding:1px 4px 1px 2px}
@@ -281,6 +288,6 @@ html[data-theme="dark"] #noticeBar{background:#2a1715}
 <div id="dropOverlay" class="hidden">放開以上載檔案</div>
 <input type="file" id="filePicker" multiple class="hidden">
 <input type="file" id="stagingPicker" multiple class="hidden">
-<script src="app.js?v=1.16.0"></script>
+<script src="app.js?v=1.17.0"></script>
 </body>
 </html>
