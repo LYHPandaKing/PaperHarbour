@@ -31,6 +31,24 @@
   "id": "./",
   "name": "PaperHarbour",
   "scope": "./",
+  "share_target": {
+    "action": "./share-target",
+    "enctype": "multipart/form-data",
+    "method": "POST",
+    "params": {
+      "files": [
+        {
+          "accept": [
+            "*/*"
+          ],
+          "name": "files"
+        }
+      ],
+      "text": "text",
+      "title": "title",
+      "url": "url"
+    }
+  },
   "short_name": "PaperHarbour",
   "start_url": "./",
   "theme_color": "#062a3a"
