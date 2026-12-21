@@ -142,6 +142,8 @@ nav.bottomNav{display:none}
 .switch input:checked+span{background:var(--accent2)}
 .switch input:checked+span:before{transform:translateX(15px)}
 .catPath{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.listThumb{width:48px;height:36px;border-radius:7px;background:var(--surface2);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted)}
+.listThumb img{width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){aside.detail{display:none}}
 @media (max-width:720px){
   aside.sidebar{display:none}
@@ -200,6 +202,6 @@ nav.bottomNav{display:none}
 <div id="bulkBar" class="hidden"></div>
 <div id="dropOverlay" class="hidden">放開以上載檔案</div>
 <input type="file" id="filePicker" multiple class="hidden">
-<script src="app.js?v=1.1.0"></script>
+<script src="app.js?v=1.1.1"></script>
 </body>
 </html>
