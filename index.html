@@ -32,7 +32,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-c
 label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
 a{color:var(--accent)}
 .hidden{display:none!important}
-body.locked #appScreen,body.locked #modalRoot,body.locked #toast,body.locked #queuePanel,body.locked #bulkBar,body.locked #packPanel,body.locked #indexBar,body.locked #dropOverlay{display:none!important}
+body.locked #appScreen,body.locked #modalRoot,body.locked #toast,body.locked #queuePanel,body.locked #bulkBar,body.locked #packPanel,body.locked #indexBar,body.locked #dropOverlay,body.locked #menuPop{display:none!important}
 #lockTaskStatus{text-align:center;margin:10px 0 0}
 #installHint{text-align:center;margin-top:14px}
 #installHint button{width:100%}
@@ -176,6 +176,7 @@ html[data-theme="dark"] #noticeBar{background:#2a1715}
 .menuPop{position:fixed;z-index:120;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:190px}
 .menuPop button{display:block;width:100%;text-align:left;border:none;background:none;padding:9px 12px;border-radius:8px}
 .menuPop button:hover{background:var(--surface2)}
+.menuPop button:disabled{opacity:.45;cursor:default}
 
 .catTree{display:flex;flex-direction:column;gap:1px}
 .catRow{display:flex;align-items:center;gap:2px;border-radius:10px;padding:1px 4px 1px 2px}
@@ -280,6 +281,6 @@ html[data-theme="dark"] #noticeBar{background:#2a1715}
 <div id="dropOverlay" class="hidden">放開以上載檔案</div>
 <input type="file" id="filePicker" multiple class="hidden">
 <input type="file" id="stagingPicker" multiple class="hidden">
-<script src="app.js?v=1.15.0"></script>
+<script src="app.js?v=1.16.0"></script>
 </body>
 </html>
